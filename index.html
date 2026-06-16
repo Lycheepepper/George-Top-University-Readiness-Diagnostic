@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>George 顶尖院校成长规划查漏补缺诊断表</title>
+  <style>
+    :root {
+      --bg:#f5f8fb; --card:#ffffff; --ink:#18202a; --muted:#64748b;
+      --line:#dde7f0; --brand:#0a8f9c; --brand2:#1f5fbf; --soft:#eaf7fa;
+      --danger:#b45309;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif; background:linear-gradient(180deg,#eef8fb 0%,#f7f9fc 35%,#fff 100%); color:var(--ink); line-height:1.68; }
+    .wrap { max-width:980px; margin:0 auto; padding:32px 18px 80px; }
+    header.hero { background:linear-gradient(135deg,#0a8f9c,#2457b8); color:white; border-radius:28px; padding:34px 32px; box-shadow:0 18px 50px rgba(15,75,130,.18); }
+    h1 { margin:0 0 8px; font-size:32px; line-height:1.25; letter-spacing:.2px; }
+    .subtitle { margin:8px 0 0; font-size:17px; opacity:.94; }
+    .intro { margin-top:18px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); padding:16px 18px; border-radius:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:24px; margin:22px 0; box-shadow:0 10px 30px rgba(15,23,42,.05); }
+    h2 { margin:0 0 16px; color:#0f3f72; font-size:22px; border-bottom:1px solid var(--line); padding-bottom:12px; }
+    .question { padding:16px 0; border-bottom:1px dashed #d9e4ee; }
+    .question:last-child { border-bottom:none; }
+    .qtitle { font-weight:700; font-size:16px; margin-bottom:8px; }
+    .qtitle span { display:inline-flex; width:30px; height:30px; border-radius:50%; align-items:center; justify-content:center; background:var(--soft); color:var(--brand2); margin-right:6px; font-weight:800; }
+    .hint { color:var(--muted); font-size:14px; margin:4px 0 10px; }
+    .warning { color:var(--danger); background:#fff7ed; padding:8px 10px; border-radius:10px; display:inline-block; }
+    input[type="text"], textarea { width:100%; border:1px solid #cbd8e5; border-radius:14px; padding:12px 14px; font-size:15px; background:#fbfdff; outline:none; }
+    input[type="text"]:focus, textarea:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(10,143,156,.12); background:white; }
+    textarea { resize:vertical; min-height:110px; }
+    .options { display:flex; flex-direction:column; gap:9px; margin-top:8px; }
+    .options.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px 12px; }
+    label { cursor:pointer; }
+    .options label, .scale label { display:flex; align-items:center; gap:8px; padding:10px 12px; background:#f8fbfe; border:1px solid #e0e9f2; border-radius:13px; }
+    .options label:hover, .scale label:hover { border-color:#9bd3da; background:#f0fbfd; }
+    input[type="radio"], input[type="checkbox"] { width:17px; height:17px; accent-color:var(--brand); }
+    input[type="file"] { display:block; width:100%; padding:16px; background:#f8fbfe; border:1px dashed #aebfd1; border-radius:14px; }
+    .scale { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; max-width:620px; }
+    .scale label { justify-content:center; }
+    .scale-labels { display:flex; justify-content:space-between; gap:16px; max-width:620px; color:var(--muted); font-size:13px; margin-top:8px; }
+    .actions { position:sticky; bottom:0; z-index:5; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:20px; padding:14px; display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; box-shadow:0 -8px 30px rgba(15,23,42,.08); }
+    button { border:none; border-radius:999px; padding:11px 18px; font-weight:700; cursor:pointer; background:#eef4fa; color:#11324f; }
+    button.primary { background:linear-gradient(135deg,#0a8f9c,#2457b8); color:white; }
+    button:hover { filter:brightness(.98); transform:translateY(-1px); }
+    .thanks { font-size:16px; }
+    .quote { background:#f0fbfd; border-left:5px solid var(--brand); border-radius:14px; padding:14px 18px; color:#15364b; }
+    .internal { display:none; }
+    .score-table { width:100%; border-collapse:collapse; margin-top:12px; }
+    .score-table th, .score-table td { border:1px solid var(--line); padding:10px; text-align:left; }
+    .score-table th { background:#f5f9fd; }
+    .result-box { background:#f8fbfe; border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:12px; white-space:pre-wrap; }
+    @media (max-width:720px) { .options.grid { grid-template-columns:1fr; } .scale { grid-template-columns:repeat(5,1fr); } h1 { font-size:25px; } .card { padding:18px; } }
+    @media print { .actions, .internal-lock { display:none !important; } body { background:white; } .wrap { max-width:none; padding:0; } .card, header.hero { box-shadow:none; break-inside:avoid; } header.hero { color:#111; background:white; border:1px solid #ddd; } }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>George 顶尖院校成长规划查漏补缺诊断表</h1>
+    <p class="subtitle">Top University Readiness Diagnostic for George</p>
+    <p class="subtitle">本问卷用于了解学生当前在学术能力、科研潜力、创新实践、跨学科思维、领导力、表达能力与申请主线方面的现状，帮助顾问团队制定更精准的对标大藤院校模型的长期成长规划。</p>
+    <div class="intro">
+      <strong>填写说明：</strong><br />
+      本问卷建议由 <strong>George 本人 + 家长共同完成</strong>。部分问题需要学生独立回答，部分问题家长可以补充。请尽量真实填写，不需要刻意包装。我们更关注学生真实状态、成长潜力和可补强空间。<br /><br />
+      本问卷完成后，IVYSTAR 顾问团队将基于结果形成：George 当前能力画像、顶尖院校对标差距分析、未来 6-12 个月查漏补缺方向、暑期及长期项目规划建议、学术主线与个人品牌发展建议。
+    </div>
+  </header>
+
+  <form id="diagnosticForm">
+    <section class="card"><h2>第一部分：基础信息</h2>
+<div class="question" data-q="q1">
+<div class="qtitle"><span>1.</span> 学生姓名</div>
+<input type="text" name="q1" placeholder="George" />
+</div>
+<div class="question" data-q="q2">
+<div class="qtitle"><span>2.</span> 当前年级</div>
+<div class="options">
+<label for="q2_0"><input id="q2_0" type="radio" name="q2" value="G8" /> G8</label>
+<label for="q2_1"><input id="q2_1" type="radio" name="q2" value="G9" /> G9</label>
+<label for="q2_2"><input id="q2_2" type="radio" name="q2" value="G10" /> G10</label>
+<label for="q2_3"><input id="q2_3" type="radio" name="q2" value="G11" /> G11</label>
+<label for="q2_4"><input id="q2_4" type="radio" name="q2" value="G12" /> G12</label>
+<label for="q2_5"><input id="q2_5" type="radio" name="q2" value="其他" /> 其他</label>
+</div>
+</div>
+<div class="question" data-q="q3">
+<div class="qtitle"><span>3.</span> 当前学校及课程体系</div>
+<input type="text" name="q3" placeholder="例如：国际学校 / AP / IB / A-Level / 美高 / 国内课程等" />
+</div>
+<div class="question" data-q="q4">
+<div class="qtitle"><span>4.</span> 目前最想申请的大学类型</div>
+<div class="options grid">
+<label for="q4_0"><input id="q4_0" type="checkbox" name="q4" value="MIT / Caltech 类型：理工、科研、工程、创新导向" /> MIT / Caltech 类型：理工、科研、工程、创新导向</label>
+<label for="q4_1"><input id="q4_1" type="checkbox" name="q4" value="Stanford 类型：科技创新 + 人文领导力 + 创业精神" /> Stanford 类型：科技创新 + 人文领导力 + 创业精神</label>
+<label for="q4_2"><input id="q4_2" type="checkbox" name="q4" value="Ivy League 类型：综合实力、领导力、社会影响力" /> Ivy League 类型：综合实力、领导力、社会影响力</label>
+<label for="q4_3"><input id="q4_3" type="checkbox" name="q4" value="UC Berkeley / UCLA 类型：学术强、研究资源丰富" /> UC Berkeley / UCLA 类型：学术强、研究资源丰富</label>
+<label for="q4_4"><input id="q4_4" type="checkbox" name="q4" value="英国G5类型" /> 英国G5类型</label>
+<label for="q4_5"><input id="q4_5" type="checkbox" name="q4" value="目前还不确定" /> 目前还不确定</label>
+</div>
+</div>
+<div class="question" data-q="q5">
+<div class="qtitle"><span>5.</span> 目前最感兴趣的方向</div>
+<div class="options grid">
+<label for="q5_0"><input id="q5_0" type="checkbox" name="q5" value="AI / 人工智能" /> AI / 人工智能</label>
+<label for="q5_1"><input id="q5_1" type="checkbox" name="q5" value="计算机科学" /> 计算机科学</label>
+<label for="q5_2"><input id="q5_2" type="checkbox" name="q5" value="工程 / 机器人" /> 工程 / 机器人</label>
+<label for="q5_3"><input id="q5_3" type="checkbox" name="q5" value="数学 / 物理" /> 数学 / 物理</label>
+<label for="q5_4"><input id="q5_4" type="checkbox" name="q5" value="商业 / 创业" /> 商业 / 创业</label>
+<label for="q5_5"><input id="q5_5" type="checkbox" name="q5" value="生物医学 / 健康科技" /> 生物医学 / 健康科技</label>
+<label for="q5_6"><input id="q5_6" type="checkbox" name="q5" value="环境 / 可持续发展" /> 环境 / 可持续发展</label>
+<label for="q5_7"><input id="q5_7" type="checkbox" name="q5" value="社会科学 / 公共政策" /> 社会科学 / 公共政策</label>
+<label for="q5_8"><input id="q5_8" type="checkbox" name="q5" value="还没有明确方向" /> 还没有明确方向</label>
+<label for="q5_9"><input id="q5_9" type="checkbox" name="q5" value="其他：_____" /> 其他：_____</label>
+</div>
+</div>
+</section>
+<section class="card"><h2>第二部分：顶尖院校目标认知</h2>
+<div class="question" data-q="q6">
+<div class="qtitle"><span>6.</span> George 为什么想申请 MIT / Stanford / Caltech 或大藤院校？</div>
+<div class="hint">引导学生写真实原因，而不是写“因为排名高”。</div>
+<textarea name="q6" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+<div class="question" data-q="q7">
+<div class="qtitle"><span>7.</span> 你认为这些学校最看重学生的哪些能力？</div>
+<div class="options grid">
+<label for="q7_0"><input id="q7_0" type="checkbox" name="q7" value="成绩和标化" /> 成绩和标化</label>
+<label for="q7_1"><input id="q7_1" type="checkbox" name="q7" value="竞赛奖项" /> 竞赛奖项</label>
+<label for="q7_2"><input id="q7_2" type="checkbox" name="q7" value="科研能力" /> 科研能力</label>
+<label for="q7_3"><input id="q7_3" type="checkbox" name="q7" value="创新能力" /> 创新能力</label>
+<label for="q7_4"><input id="q7_4" type="checkbox" name="q7" value="解决真实问题的能力" /> 解决真实问题的能力</label>
+<label for="q7_5"><input id="q7_5" type="checkbox" name="q7" value="领导力和影响力" /> 领导力和影响力</label>
+<label for="q7_6"><input id="q7_6" type="checkbox" name="q7" value="写作表达能力" /> 写作表达能力</label>
+<label for="q7_7"><input id="q7_7" type="checkbox" name="q7" value="独特的个人故事" /> 独特的个人故事</label>
+<label for="q7_8"><input id="q7_8" type="checkbox" name="q7" value="长期坚持一个方向的能力" /> 长期坚持一个方向的能力</label>
+<label for="q7_9"><input id="q7_9" type="checkbox" name="q7" value="我还不太清楚" /> 我还不太清楚</label>
+</div>
+</div>
+<div class="question" data-q="q8">
+<div class="qtitle"><span>8.</span> 目前 George 对自己目标院校的了解程度</div>
+<div class="scale">
+<label for="q8_1"><input id="q8_1" type="radio" name="q8" value="1" /> <b>1</b></label>
+<label for="q8_2"><input id="q8_2" type="radio" name="q8" value="2" /> <b>2</b></label>
+<label for="q8_3"><input id="q8_3" type="radio" name="q8" value="3" /> <b>3</b></label>
+<label for="q8_4"><input id="q8_4" type="radio" name="q8" value="4" /> <b>4</b></label>
+<label for="q8_5"><input id="q8_5" type="radio" name="q8" value="5" /> <b>5</b></label>
+</div>
+<div class="scale-labels"><span>1 = 几乎不了解</span><span>5 = 非常了解，包括专业、课程、学生画像、录取偏好</span></div>
+</div>
+<div class="question" data-q="q9">
+<div class="qtitle"><span>9.</span> George 是否已经有清晰的申请主线？</div>
+<div class="options">
+<label for="q9_0"><input id="q9_0" type="radio" name="q9" value="非常清晰，已经知道自己未来要走什么方向" /> 非常清晰，已经知道自己未来要走什么方向</label>
+<label for="q9_1"><input id="q9_1" type="radio" name="q9" value="有大概方向，但还需要深化" /> 有大概方向，但还需要深化</label>
+<label for="q9_2"><input id="q9_2" type="radio" name="q9" value="有很多兴趣，但还没有形成主线" /> 有很多兴趣，但还没有形成主线</label>
+<label for="q9_3"><input id="q9_3" type="radio" name="q9" value="目前比较迷茫" /> 目前比较迷茫</label>
+<label for="q9_4"><input id="q9_4" type="radio" name="q9" value="家长清楚，但学生本人还不清楚" /> 家长清楚，但学生本人还不清楚</label>
+</div>
+</div>
+</section>
+<section class="card"><h2>第三部分：学术能力诊断</h2>
+<div class="question" data-q="q10">
+<div class="qtitle"><span>10.</span> George 当前最强的学科是哪些？</div>
+<div class="options grid">
+<label for="q10_0"><input id="q10_0" type="checkbox" name="q10" value="数学" /> 数学</label>
+<label for="q10_1"><input id="q10_1" type="checkbox" name="q10" value="物理" /> 物理</label>
+<label for="q10_2"><input id="q10_2" type="checkbox" name="q10" value="化学" /> 化学</label>
+<label for="q10_3"><input id="q10_3" type="checkbox" name="q10" value="生物" /> 生物</label>
+<label for="q10_4"><input id="q10_4" type="checkbox" name="q10" value="计算机" /> 计算机</label>
+<label for="q10_5"><input id="q10_5" type="checkbox" name="q10" value="英语写作" /> 英语写作</label>
+<label for="q10_6"><input id="q10_6" type="checkbox" name="q10" value="历史 / 人文" /> 历史 / 人文</label>
+<label for="q10_7"><input id="q10_7" type="checkbox" name="q10" value="经济 / 商科" /> 经济 / 商科</label>
+<label for="q10_8"><input id="q10_8" type="checkbox" name="q10" value="艺术 / 设计" /> 艺术 / 设计</label>
+<label for="q10_9"><input id="q10_9" type="checkbox" name="q10" value="其他：_____" /> 其他：_____</label>
+</div>
+</div>
+<div class="question" data-q="q11">
+<div class="qtitle"><span>11.</span> George 当前最需要补强的学科是哪些？</div>
+<div class="options grid">
+<label for="q11_0"><input id="q11_0" type="checkbox" name="q11" value="数学深度" /> 数学深度</label>
+<label for="q11_1"><input id="q11_1" type="checkbox" name="q11" value="物理基础" /> 物理基础</label>
+<label for="q11_2"><input id="q11_2" type="checkbox" name="q11" value="计算机编程" /> 计算机编程</label>
+<label for="q11_3"><input id="q11_3" type="checkbox" name="q11" value="英语阅读" /> 英语阅读</label>
+<label for="q11_4"><input id="q11_4" type="checkbox" name="q11" value="英语写作" /> 英语写作</label>
+<label for="q11_5"><input id="q11_5" type="checkbox" name="q11" value="科研写作" /> 科研写作</label>
+<label for="q11_6"><input id="q11_6" type="checkbox" name="q11" value="公开演讲" /> 公开演讲</label>
+<label for="q11_7"><input id="q11_7" type="checkbox" name="q11" value="时间管理" /> 时间管理</label>
+<label for="q11_8"><input id="q11_8" type="checkbox" name="q11" value="考试稳定性" /> 考试稳定性</label>
+<label for="q11_9"><input id="q11_9" type="checkbox" name="q11" value="其他：_____" /> 其他：_____</label>
+</div>
+</div>
+<div class="question" data-q="q12">
+<div class="qtitle"><span>12.</span> George 是否有挑战高阶课程的经历？</div>
+<div class="options grid">
+<label for="q12_0"><input id="q12_0" type="checkbox" name="q12" value="学校高阶课程" /> 学校高阶课程</label>
+<label for="q12_1"><input id="q12_1" type="checkbox" name="q12" value="AP / IB HL / A-Level高阶课程" /> AP / IB HL / A-Level高阶课程</label>
+<label for="q12_2"><input id="q12_2" type="checkbox" name="q12" value="大学先修课程" /> 大学先修课程</label>
+<label for="q12_3"><input id="q12_3" type="checkbox" name="q12" value="Coursera / edX / MIT OCW 等线上课程" /> Coursera / edX / MIT OCW 等线上课程</label>
+<label for="q12_4"><input id="q12_4" type="checkbox" name="q12" value="数学/物理/计算机竞赛课程" /> 数学/物理/计算机竞赛课程</label>
+<label for="q12_5"><input id="q12_5" type="checkbox" name="q12" value="暂时没有" /> 暂时没有</label>
+</div>
+</div>
+<div class="question" data-q="q13">
+<div class="qtitle"><span>13.</span> George 面对难题时的状态更接近哪一种？</div>
+<div class="options">
+<label for="q13_0"><input id="q13_0" type="radio" name="q13" value="越难越兴奋，会主动钻研" /> 越难越兴奋，会主动钻研</label>
+<label for="q13_1"><input id="q13_1" type="radio" name="q13" value="愿意尝试，但需要老师或家长推动" /> 愿意尝试，但需要老师或家长推动</label>
+<label for="q13_2"><input id="q13_2" type="radio" name="q13" value="容易卡住，需要外部帮助" /> 容易卡住，需要外部帮助</label>
+<label for="q13_3"><input id="q13_3" type="radio" name="q13" value="遇到难题会有明显挫败感" /> 遇到难题会有明显挫败感</label>
+<label for="q13_4"><input id="q13_4" type="radio" name="q13" value="不确定" /> 不确定</label>
+</div>
+</div>
+<div class="question" data-q="q14">
+<div class="qtitle"><span>14.</span> George 是否有长期阅读或自学的习惯？</div>
+<div class="options">
+<label for="q14_0"><input id="q14_0" type="radio" name="q14" value="有，每周稳定阅读/自学" /> 有，每周稳定阅读/自学</label>
+<label for="q14_1"><input id="q14_1" type="radio" name="q14" value="有兴趣，但不够稳定" /> 有兴趣，但不够稳定</label>
+<label for="q14_2"><input id="q14_2" type="radio" name="q14" value="主要完成学校任务" /> 主要完成学校任务</label>
+<label for="q14_3"><input id="q14_3" type="radio" name="q14" value="不太主动阅读" /> 不太主动阅读</label>
+<label for="q14_4"><input id="q14_4" type="radio" name="q14" value="需要建立阅读和自学体系" /> 需要建立阅读和自学体系</label>
+</div>
+</div>
+</section>
+<section class="card"><h2>第四部分：科研与问题意识</h2>
+<div class="question" data-q="q15">
+<div class="qtitle"><span>15.</span> George 是否做过研究型项目？</div>
+<div class="options grid">
+<label for="q15_0"><input id="q15_0" type="checkbox" name="q15" value="学校科研项目" /> 学校科研项目</label>
+<label for="q15_1"><input id="q15_1" type="checkbox" name="q15" value="线上科研项目" /> 线上科研项目</label>
+<label for="q15_2"><input id="q15_2" type="checkbox" name="q15" value="大学教授指导项目" /> 大学教授指导项目</label>
+<label for="q15_3"><input id="q15_3" type="checkbox" name="q15" value="科学实验项目" /> 科学实验项目</label>
+<label for="q15_4"><input id="q15_4" type="checkbox" name="q15" value="数据分析项目" /> 数据分析项目</label>
+<label for="q15_5"><input id="q15_5" type="checkbox" name="q15" value="AI / 编程项目" /> AI / 编程项目</label>
+<label for="q15_6"><input id="q15_6" type="checkbox" name="q15" value="论文 / 报告 / 展示" /> 论文 / 报告 / 展示</label>
+<label for="q15_7"><input id="q15_7" type="checkbox" name="q15" value="还没有系统做过" /> 还没有系统做过</label>
+</div>
+</div>
+<div class="question" data-q="q16">
+<div class="qtitle"><span>16.</span> 如果已经做过项目，请列出项目名称、主题和产出</div>
+<div class="hint">例如：论文、报告、代码、实验数据、展示PPT、网站、产品原型等。</div>
+<textarea name="q16" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+<div class="question" data-q="q17">
+<div class="qtitle"><span>17.</span> George 是否能独立提出一个值得研究的问题？</div>
+<div class="scale">
+<label for="q17_1"><input id="q17_1" type="radio" name="q17" value="1" /> <b>1</b></label>
+<label for="q17_2"><input id="q17_2" type="radio" name="q17" value="2" /> <b>2</b></label>
+<label for="q17_3"><input id="q17_3" type="radio" name="q17" value="3" /> <b>3</b></label>
+<label for="q17_4"><input id="q17_4" type="radio" name="q17" value="4" /> <b>4</b></label>
+<label for="q17_5"><input id="q17_5" type="radio" name="q17" value="5" /> <b>5</b></label>
+</div>
+<div class="scale-labels"><span>1 = 很难，需要别人给题目</span><span>5 = 能够自己观察问题、提出问题、设计研究路径</span></div>
+</div>
+<div class="question" data-q="q18">
+<div class="qtitle"><span>18.</span> George 是否具备基本文献阅读能力？</div>
+<div class="options">
+<label for="q18_0"><input id="q18_0" type="radio" name="q18" value="能读英文论文并提炼核心观点" /> 能读英文论文并提炼核心观点</label>
+<label for="q18_1"><input id="q18_1" type="radio" name="q18" value="能读科普文章，但论文还有难度" /> 能读科普文章，但论文还有难度</label>
+<label for="q18_2"><input id="q18_2" type="radio" name="q18" value="需要老师带着读" /> 需要老师带着读</label>
+<label for="q18_3"><input id="q18_3" type="radio" name="q18" value="目前还没有开始训练" /> 目前还没有开始训练</label>
+<label for="q18_4"><input id="q18_4" type="radio" name="q18" value="不确定" /> 不确定</label>
+</div>
+</div>
+<div class="question" data-q="q19">
+<div class="qtitle"><span>19.</span> George 是否具备数据意识？</div>
+<div class="options grid">
+<label for="q19_0"><input id="q19_0" type="checkbox" name="q19" value="会收集数据" /> 会收集数据</label>
+<label for="q19_1"><input id="q19_1" type="checkbox" name="q19" value="会清洗数据" /> 会清洗数据</label>
+<label for="q19_2"><input id="q19_2" type="checkbox" name="q19" value="会用Excel/Google Sheets分析" /> 会用Excel/Google Sheets分析</label>
+<label for="q19_3"><input id="q19_3" type="checkbox" name="q19" value="会用Python/R做数据分析" /> 会用Python/R做数据分析</label>
+<label for="q19_4"><input id="q19_4" type="checkbox" name="q19" value="会做图表可视化" /> 会做图表可视化</label>
+<label for="q19_5"><input id="q19_5" type="checkbox" name="q19" value="会从数据中提炼结论" /> 会从数据中提炼结论</label>
+<label for="q19_6"><input id="q19_6" type="checkbox" name="q19" value="暂时还没有系统训练" /> 暂时还没有系统训练</label>
+</div>
+</div>
+<div class="question" data-q="q20">
+<div class="qtitle"><span>20.</span> George 做项目时最容易缺的是哪一环？</div>
+<div class="options grid">
+<label for="q20_0"><input id="q20_0" type="checkbox" name="q20" value="选题不够有深度" /> 选题不够有深度</label>
+<label for="q20_1"><input id="q20_1" type="checkbox" name="q20" value="不知道如何查资料" /> 不知道如何查资料</label>
+<label for="q20_2"><input id="q20_2" type="checkbox" name="q20" value="数据收集能力不足" /> 数据收集能力不足</label>
+<label for="q20_3"><input id="q20_3" type="checkbox" name="q20" value="分析能力不足" /> 分析能力不足</label>
+<label for="q20_4"><input id="q20_4" type="checkbox" name="q20" value="写作表达不足" /> 写作表达不足</label>
+<label for="q20_5"><input id="q20_5" type="checkbox" name="q20" value="项目产出不够完整" /> 项目产出不够完整</label>
+<label for="q20_6"><input id="q20_6" type="checkbox" name="q20" value="缺少导师指导" /> 缺少导师指导</label>
+<label for="q20_7"><input id="q20_7" type="checkbox" name="q20" value="缺少持续执行力" /> 缺少持续执行力</label>
+<label for="q20_8"><input id="q20_8" type="checkbox" name="q20" value="项目很多，但不成体系" /> 项目很多，但不成体系</label>
+</div>
+</div>
+</section>
+<section class="card"><h2>第五部分：创新实践与工程能力</h2>
+<div class="question" data-q="q21">
+<div class="qtitle"><span>21.</span> George 是否有真实作品或产品？</div>
+<div class="options grid">
+<label for="q21_0"><input id="q21_0" type="checkbox" name="q21" value="代码项目" /> 代码项目</label>
+<label for="q21_1"><input id="q21_1" type="checkbox" name="q21" value="AI工具 / AI应用" /> AI工具 / AI应用</label>
+<label for="q21_2"><input id="q21_2" type="checkbox" name="q21" value="网站 / 小程序" /> 网站 / 小程序</label>
+<label for="q21_3"><input id="q21_3" type="checkbox" name="q21" value="机器人 / 硬件作品" /> 机器人 / 硬件作品</label>
+<label for="q21_4"><input id="q21_4" type="checkbox" name="q21" value="科学实验装置" /> 科学实验装置</label>
+<label for="q21_5"><input id="q21_5" type="checkbox" name="q21" value="商业计划书" /> 商业计划书</label>
+<label for="q21_6"><input id="q21_6" type="checkbox" name="q21" value="公益项目" /> 公益项目</label>
+<label for="q21_7"><input id="q21_7" type="checkbox" name="q21" value="研究报告" /> 研究报告</label>
+<label for="q21_8"><input id="q21_8" type="checkbox" name="q21" value="暂时没有可展示作品" /> 暂时没有可展示作品</label>
+</div>
+</div>
+<div class="question" data-q="q22">
+<div class="qtitle"><span>22.</span> 如果有作品，请列出作品名称、功能和目前完成度</div>
+<textarea name="q22" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+<div class="question" data-q="q23">
+<div class="qtitle"><span>23.</span> George 是否有把想法落地的能力？</div>
+<div class="scale">
+<label for="q23_1"><input id="q23_1" type="radio" name="q23" value="1" /> <b>1</b></label>
+<label for="q23_2"><input id="q23_2" type="radio" name="q23" value="2" /> <b>2</b></label>
+<label for="q23_3"><input id="q23_3" type="radio" name="q23" value="3" /> <b>3</b></label>
+<label for="q23_4"><input id="q23_4" type="radio" name="q23" value="4" /> <b>4</b></label>
+<label for="q23_5"><input id="q23_5" type="radio" name="q23" value="5" /> <b>5</b></label>
+</div>
+<div class="scale-labels"><span>1 = 想法很多，但很少落地</span><span>5 = 能够把想法变成真实产品、项目或成果</span></div>
+</div>
+<div class="question" data-q="q24">
+<div class="qtitle"><span>24.</span> George 是否具备编程基础？</div>
+<div class="options grid">
+<label for="q24_0"><input id="q24_0" type="checkbox" name="q24" value="Python" /> Python</label>
+<label for="q24_1"><input id="q24_1" type="checkbox" name="q24" value="Java" /> Java</label>
+<label for="q24_2"><input id="q24_2" type="checkbox" name="q24" value="C / C++" /> C / C++</label>
+<label for="q24_3"><input id="q24_3" type="checkbox" name="q24" value="JavaScript" /> JavaScript</label>
+<label for="q24_4"><input id="q24_4" type="checkbox" name="q24" value="Scratch" /> Scratch</label>
+<label for="q24_5"><input id="q24_5" type="checkbox" name="q24" value="App开发" /> App开发</label>
+<label for="q24_6"><input id="q24_6" type="checkbox" name="q24" value="机器学习基础" /> 机器学习基础</label>
+<label for="q24_7"><input id="q24_7" type="checkbox" name="q24" value="还没有系统学习" /> 还没有系统学习</label>
+<label for="q24_8"><input id="q24_8" type="checkbox" name="q24" value="其他：_____" /> 其他：_____</label>
+</div>
+</div>
+<div class="question" data-q="q25">
+<div class="qtitle"><span>25.</span> George 对“AI + 真实问题解决”的理解程度</div>
+<div class="options">
+<label for="q25_0"><input id="q25_0" type="radio" name="q25" value="已经能用AI工具解决具体问题" /> 已经能用AI工具解决具体问题</label>
+<label for="q25_1"><input id="q25_1" type="radio" name="q25" value="会使用AI工具，但还停留在辅助学习" /> 会使用AI工具，但还停留在辅助学习</label>
+<label for="q25_2"><input id="q25_2" type="radio" name="q25" value="对AI感兴趣，但技术基础不足" /> 对AI感兴趣，但技术基础不足</label>
+<label for="q25_3"><input id="q25_3" type="radio" name="q25" value="主要是听说过，还没有深入理解" /> 主要是听说过，还没有深入理解</label>
+<label for="q25_4"><input id="q25_4" type="radio" name="q25" value="不确定" /> 不确定</label>
+</div>
+</div>
+</section>
+<section class="card"><h2>第六部分：跨学科思维</h2>
+<div class="question" data-q="q26">
+<div class="qtitle"><span>26.</span> George 是否能把不同学科连接起来思考？</div>
+<div class="scale">
+<label for="q26_1"><input id="q26_1" type="radio" name="q26" value="1" /> <b>1</b></label>
+<label for="q26_2"><input id="q26_2" type="radio" name="q26" value="2" /> <b>2</b></label>
+<label for="q26_3"><input id="q26_3" type="radio" name="q26" value="3" /> <b>3</b></label>
+<label for="q26_4"><input id="q26_4" type="radio" name="q26" value="4" /> <b>4</b></label>
+<label for="q26_5"><input id="q26_5" type="radio" name="q26" value="5" /> <b>5</b></label>
+</div>
+<div class="scale-labels"><span>1 = 主要按单一学科学习</span><span>5 = 经常能把科技、社会、商业、人文问题联系起来</span></div>
+</div>
+<div class="question" data-q="q27">
+<div class="qtitle"><span>27.</span> George 目前最有可能形成的跨学科方向是？</div>
+<div class="options grid">
+<label for="q27_0"><input id="q27_0" type="checkbox" name="q27" value="AI + 教育" /> AI + 教育</label>
+<label for="q27_1"><input id="q27_1" type="checkbox" name="q27" value="AI + 医疗" /> AI + 医疗</label>
+<label for="q27_2"><input id="q27_2" type="checkbox" name="q27" value="AI + 环保" /> AI + 环保</label>
+<label for="q27_3"><input id="q27_3" type="checkbox" name="q27" value="AI + 机器人" /> AI + 机器人</label>
+<label for="q27_4"><input id="q27_4" type="checkbox" name="q27" value="工程 + 社会问题" /> 工程 + 社会问题</label>
+<label for="q27_5"><input id="q27_5" type="checkbox" name="q27" value="数据科学 + 商业" /> 数据科学 + 商业</label>
+<label for="q27_6"><input id="q27_6" type="checkbox" name="q27" value="科技 + 公益" /> 科技 + 公益</label>
+<label for="q27_7"><input id="q27_7" type="checkbox" name="q27" value="数学/物理 + 工程应用" /> 数学/物理 + 工程应用</label>
+<label for="q27_8"><input id="q27_8" type="checkbox" name="q27" value="目前还没有形成方向" /> 目前还没有形成方向</label>
+<label for="q27_9"><input id="q27_9" type="checkbox" name="q27" value="其他：_____" /> 其他：_____</label>
+</div>
+</div>
+<div class="question" data-q="q28">
+<div class="qtitle"><span>28.</span> George 是否关注真实世界的问题？</div>
+<div class="options grid">
+<label for="q28_0"><input id="q28_0" type="checkbox" name="q28" value="教育公平" /> 教育公平</label>
+<label for="q28_1"><input id="q28_1" type="checkbox" name="q28" value="环境污染" /> 环境污染</label>
+<label for="q28_2"><input id="q28_2" type="checkbox" name="q28" value="医疗健康" /> 医疗健康</label>
+<label for="q28_3"><input id="q28_3" type="checkbox" name="q28" value="城市生活" /> 城市生活</label>
+<label for="q28_4"><input id="q28_4" type="checkbox" name="q28" value="老龄化社会" /> 老龄化社会</label>
+<label for="q28_5"><input id="q28_5" type="checkbox" name="q28" value="青少年成长" /> 青少年成长</label>
+<label for="q28_6"><input id="q28_6" type="checkbox" name="q28" value="科技伦理" /> 科技伦理</label>
+<label for="q28_7"><input id="q28_7" type="checkbox" name="q28" value="可持续发展" /> 可持续发展</label>
+<label for="q28_8"><input id="q28_8" type="checkbox" name="q28" value="商业效率" /> 商业效率</label>
+<label for="q28_9"><input id="q28_9" type="checkbox" name="q28" value="目前关注较少" /> 目前关注较少</label>
+</div>
+</div>
+<div class="question" data-q="q29">
+<div class="qtitle"><span>29.</span> 请写出 George 最近真正感兴趣的一个现实问题</div>
+<div class="hint">例如：垃圾分类、AI教育、机器人、健康科技、校园效率、青少年心理等。</div>
+<textarea name="q29" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+</section>
+<section class="card"><h2>第七部分：领导力与影响力</h2>
+<div class="question" data-q="q30">
+<div class="qtitle"><span>30.</span> George 是否有发起或组织项目的经历？</div>
+<div class="options grid">
+<label for="q30_0"><input id="q30_0" type="checkbox" name="q30" value="社团创始人" /> 社团创始人</label>
+<label for="q30_1"><input id="q30_1" type="checkbox" name="q30" value="社团负责人" /> 社团负责人</label>
+<label for="q30_2"><input id="q30_2" type="checkbox" name="q30" value="活动组织者" /> 活动组织者</label>
+<label for="q30_3"><input id="q30_3" type="checkbox" name="q30" value="项目负责人" /> 项目负责人</label>
+<label for="q30_4"><input id="q30_4" type="checkbox" name="q30" value="小组leader" /> 小组leader</label>
+<label for="q30_5"><input id="q30_5" type="checkbox" name="q30" value="公益活动发起人" /> 公益活动发起人</label>
+<label for="q30_6"><input id="q30_6" type="checkbox" name="q30" value="比赛团队负责人" /> 比赛团队负责人</label>
+<label for="q30_7"><input id="q30_7" type="checkbox" name="q30" value="暂时没有" /> 暂时没有</label>
+</div>
+</div>
+<div class="question" data-q="q31">
+<div class="qtitle"><span>31.</span> George 在团队中的角色通常是？</div>
+<div class="options">
+<label for="q31_0"><input id="q31_0" type="radio" name="q31" value="发起者" /> 发起者</label>
+<label for="q31_1"><input id="q31_1" type="radio" name="q31" value="组织者" /> 组织者</label>
+<label for="q31_2"><input id="q31_2" type="radio" name="q31" value="技术负责人" /> 技术负责人</label>
+<label for="q31_3"><input id="q31_3" type="radio" name="q31" value="创意提出者" /> 创意提出者</label>
+<label for="q31_4"><input id="q31_4" type="radio" name="q31" value="执行者" /> 执行者</label>
+<label for="q31_5"><input id="q31_5" type="radio" name="q31" value="协调者" /> 协调者</label>
+<label for="q31_6"><input id="q31_6" type="radio" name="q31" value="观察者" /> 观察者</label>
+<label for="q31_7"><input id="q31_7" type="radio" name="q31" value="不确定" /> 不确定</label>
+</div>
+</div>
+<div class="question" data-q="q32">
+<div class="qtitle"><span>32.</span> George 是否有影响他人的证据？</div>
+<div class="options grid">
+<label for="q32_0"><input id="q32_0" type="checkbox" name="q32" value="带领团队完成项目" /> 带领团队完成项目</label>
+<label for="q32_1"><input id="q32_1" type="checkbox" name="q32" value="帮助同学学习" /> 帮助同学学习</label>
+<label for="q32_2"><input id="q32_2" type="checkbox" name="q32" value="组织过公益或社区活动" /> 组织过公益或社区活动</label>
+<label for="q32_3"><input id="q32_3" type="checkbox" name="q32" value="作品被展示或传播" /> 作品被展示或传播</label>
+<label for="q32_4"><input id="q32_4" type="checkbox" name="q32" value="获得老师/导师认可" /> 获得老师/导师认可</label>
+<label for="q32_5"><input id="q32_5" type="checkbox" name="q32" value="影响了学校或社区中的某个问题" /> 影响了学校或社区中的某个问题</label>
+<label for="q32_6"><input id="q32_6" type="checkbox" name="q32" value="暂时没有明显证据" /> 暂时没有明显证据</label>
+</div>
+</div>
+<div class="question" data-q="q33">
+<div class="qtitle"><span>33.</span> George 目前的领导力更像哪一种？</div>
+<div class="options">
+<label for="q33_0"><input id="q33_0" type="radio" name="q33" value="主动发起型" /> 主动发起型</label>
+<label for="q33_1"><input id="q33_1" type="radio" name="q33" value="技术核心型" /> 技术核心型</label>
+<label for="q33_2"><input id="q33_2" type="radio" name="q33" value="组织协调型" /> 组织协调型</label>
+<label for="q33_3"><input id="q33_3" type="radio" name="q33" value="安静影响型" /> 安静影响型</label>
+<label for="q33_4"><input id="q33_4" type="radio" name="q33" value="需要被推动型" /> 需要被推动型</label>
+<label for="q33_5"><input id="q33_5" type="radio" name="q33" value="目前还没有明显体现" /> 目前还没有明显体现</label>
+</div>
+</div>
+</section>
+<section class="card"><h2>第八部分：表达能力与个人故事</h2>
+<div class="question" data-q="q34">
+<div class="qtitle"><span>34.</span> George 是否能清楚表达自己的想法？</div>
+<div class="scale">
+<label for="q34_1"><input id="q34_1" type="radio" name="q34" value="1" /> <b>1</b></label>
+<label for="q34_2"><input id="q34_2" type="radio" name="q34" value="2" /> <b>2</b></label>
+<label for="q34_3"><input id="q34_3" type="radio" name="q34" value="3" /> <b>3</b></label>
+<label for="q34_4"><input id="q34_4" type="radio" name="q34" value="4" /> <b>4</b></label>
+<label for="q34_5"><input id="q34_5" type="radio" name="q34" value="5" /> <b>5</b></label>
+</div>
+<div class="scale-labels"><span>1 = 很难清楚表达</span><span>5 = 能够有逻辑、有感染力地表达</span></div>
+</div>
+<div class="question" data-q="q35">
+<div class="qtitle"><span>35.</span> George 当前最需要提升的表达能力是？</div>
+<div class="options grid">
+<label for="q35_0"><input id="q35_0" type="checkbox" name="q35" value="英文写作" /> 英文写作</label>
+<label for="q35_1"><input id="q35_1" type="checkbox" name="q35" value="中文表达" /> 中文表达</label>
+<label for="q35_2"><input id="q35_2" type="checkbox" name="q35" value="学术写作" /> 学术写作</label>
+<label for="q35_3"><input id="q35_3" type="checkbox" name="q35" value="项目展示" /> 项目展示</label>
+<label for="q35_4"><input id="q35_4" type="checkbox" name="q35" value="公开演讲" /> 公开演讲</label>
+<label for="q35_5"><input id="q35_5" type="checkbox" name="q35" value="面试表达" /> 面试表达</label>
+<label for="q35_6"><input id="q35_6" type="checkbox" name="q35" value="讲故事能力" /> 讲故事能力</label>
+<label for="q35_7"><input id="q35_7" type="checkbox" name="q35" value="逻辑结构" /> 逻辑结构</label>
+<label for="q35_8"><input id="q35_8" type="checkbox" name="q35" value="视觉展示/PPT" /> 视觉展示/PPT</label>
+</div>
+</div>
+<div class="question" data-q="q36">
+<div class="qtitle"><span>36.</span> George 是否有一个能让别人记住他的个人标签？</div>
+<div class="options">
+<label for="q36_0"><input id="q36_0" type="radio" name="q36" value="有，非常清楚" /> 有，非常清楚</label>
+<label for="q36_1"><input id="q36_1" type="radio" name="q36" value="有一些雏形" /> 有一些雏形</label>
+<label for="q36_2"><input id="q36_2" type="radio" name="q36" value="还没有形成" /> 还没有形成</label>
+<label for="q36_3"><input id="q36_3" type="radio" name="q36" value="家长觉得有，但学生还没意识到" /> 家长觉得有，但学生还没意识到</label>
+<label for="q36_4"><input id="q36_4" type="radio" name="q36" value="需要顾问团队帮助梳理" /> 需要顾问团队帮助梳理</label>
+</div>
+</div>
+<div class="question" data-q="q37">
+<div class="qtitle"><span>37.</span> 请用三个词形容 George</div>
+<div class="hint">例如：好奇、理性、善良、敏感、坚持、创造力、逻辑强等。</div>
+<input type="text" name="q37" placeholder="" />
+</div>
+<div class="question" data-q="q38">
+<div class="qtitle"><span>38.</span> George 最让家长骄傲的一件事是什么？</div>
+<textarea name="q38" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+<div class="question" data-q="q39">
+<div class="qtitle"><span>39.</span> George 自己最有成就感的一件事是什么？</div>
+<textarea name="q39" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+</section>
+<section class="card"><h2>第九部分：时间管理与执行力</h2>
+<div class="question" data-q="q40">
+<div class="qtitle"><span>40.</span> George 目前每周可用于额外项目的时间大概是？</div>
+<div class="options">
+<label for="q40_0"><input id="q40_0" type="radio" name="q40" value="0-2小时" /> 0-2小时</label>
+<label for="q40_1"><input id="q40_1" type="radio" name="q40" value="3-5小时" /> 3-5小时</label>
+<label for="q40_2"><input id="q40_2" type="radio" name="q40" value="6-8小时" /> 6-8小时</label>
+<label for="q40_3"><input id="q40_3" type="radio" name="q40" value="9-12小时" /> 9-12小时</label>
+<label for="q40_4"><input id="q40_4" type="radio" name="q40" value="12小时以上" /> 12小时以上</label>
+<label for="q40_5"><input id="q40_5" type="radio" name="q40" value="不稳定" /> 不稳定</label>
+</div>
+</div>
+<div class="question" data-q="q41">
+<div class="qtitle"><span>41.</span> George 是否能长期坚持一个项目？</div>
+<div class="options">
+<label for="q41_0"><input id="q41_0" type="radio" name="q41" value="可以，坚持能力很强" /> 可以，坚持能力很强</label>
+<label for="q41_1"><input id="q41_1" type="radio" name="q41" value="可以，但需要阶段性反馈" /> 可以，但需要阶段性反馈</label>
+<label for="q41_2"><input id="q41_2" type="radio" name="q41" value="兴趣开始很强，后期容易松" /> 兴趣开始很强，后期容易松</label>
+<label for="q41_3"><input id="q41_3" type="radio" name="q41" value="比较依赖家长或老师推动" /> 比较依赖家长或老师推动</label>
+<label for="q41_4"><input id="q41_4" type="radio" name="q41" value="目前还需要训练" /> 目前还需要训练</label>
+</div>
+</div>
+<div class="question" data-q="q42">
+<div class="qtitle"><span>42.</span> George 当前最大的时间消耗来自哪里？</div>
+<div class="options grid">
+<label for="q42_0"><input id="q42_0" type="checkbox" name="q42" value="学校作业" /> 学校作业</label>
+<label for="q42_1"><input id="q42_1" type="checkbox" name="q42" value="标化考试" /> 标化考试</label>
+<label for="q42_2"><input id="q42_2" type="checkbox" name="q42" value="竞赛训练" /> 竞赛训练</label>
+<label for="q42_3"><input id="q42_3" type="checkbox" name="q42" value="课外活动" /> 课外活动</label>
+<label for="q42_4"><input id="q42_4" type="checkbox" name="q42" value="电子产品 / 游戏" /> 电子产品 / 游戏</label>
+<label for="q42_5"><input id="q42_5" type="checkbox" name="q42" value="通勤" /> 通勤</label>
+<label for="q42_6"><input id="q42_6" type="checkbox" name="q42" value="家庭安排" /> 家庭安排</label>
+<label for="q42_7"><input id="q42_7" type="checkbox" name="q42" value="情绪压力" /> 情绪压力</label>
+<label for="q42_8"><input id="q42_8" type="checkbox" name="q42" value="不确定" /> 不确定</label>
+</div>
+</div>
+<div class="question" data-q="q43">
+<div class="qtitle"><span>43.</span> George 面对压力时通常如何反应？</div>
+<div class="options">
+<label for="q43_0"><input id="q43_0" type="radio" name="q43" value="压力越大越能集中" /> 压力越大越能集中</label>
+<label for="q43_1"><input id="q43_1" type="radio" name="q43" value="会紧张，但能调整" /> 会紧张，但能调整</label>
+<label for="q43_2"><input id="q43_2" type="radio" name="q43" value="容易焦虑，需要支持" /> 容易焦虑，需要支持</label>
+<label for="q43_3"><input id="q43_3" type="radio" name="q43" value="容易逃避或拖延" /> 容易逃避或拖延</label>
+<label for="q43_4"><input id="q43_4" type="radio" name="q43" value="家长不太清楚" /> 家长不太清楚</label>
+</div>
+</div>
+</section>
+<section class="card"><h2>第十部分：家庭资源与支持方式</h2>
+<div class="question" data-q="q44">
+<div class="qtitle"><span>44.</span> 家庭对 George 的长期期待是？</div>
+<div class="hint">可以写升学目标，也可以写性格、能力、未来发展方向。</div>
+<textarea name="q44" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+<div class="question" data-q="q45">
+<div class="qtitle"><span>45.</span> 家长最希望顾问团队帮助 George 解决什么问题？</div>
+<div class="options grid">
+<label for="q45_0"><input id="q45_0" type="checkbox" name="q45" value="明确申请方向" /> 明确申请方向</label>
+<label for="q45_1"><input id="q45_1" type="checkbox" name="q45" value="建立学术主线" /> 建立学术主线</label>
+<label for="q45_2"><input id="q45_2" type="checkbox" name="q45" value="提升科研能力" /> 提升科研能力</label>
+<label for="q45_3"><input id="q45_3" type="checkbox" name="q45" value="规划竞赛和项目" /> 规划竞赛和项目</label>
+<label for="q45_4"><input id="q45_4" type="checkbox" name="q45" value="提升英文表达和写作" /> 提升英文表达和写作</label>
+<label for="q45_5"><input id="q45_5" type="checkbox" name="q45" value="增强执行力" /> 增强执行力</label>
+<label for="q45_6"><input id="q45_6" type="checkbox" name="q45" value="建立自信心" /> 建立自信心</label>
+<label for="q45_7"><input id="q45_7" type="checkbox" name="q45" value="申请顶尖大学" /> 申请顶尖大学</label>
+<label for="q45_8"><input id="q45_8" type="checkbox" name="q45" value="减少无效内耗" /> 减少无效内耗</label>
+<label for="q45_9"><input id="q45_9" type="checkbox" name="q45" value="做长期成长规划" /> 做长期成长规划</label>
+</div>
+</div>
+<div class="question" data-q="q46">
+<div class="qtitle"><span>46.</span> 家长目前最担心 George 哪方面？</div>
+<div class="options grid">
+<label for="q46_0"><input id="q46_0" type="checkbox" name="q46" value="学术竞争力不足" /> 学术竞争力不足</label>
+<label for="q46_1"><input id="q46_1" type="checkbox" name="q46" value="标化考试压力" /> 标化考试压力</label>
+<label for="q46_2"><input id="q46_2" type="checkbox" name="q46" value="项目不够突出" /> 项目不够突出</label>
+<label for="q46_3"><input id="q46_3" type="checkbox" name="q46" value="没有清晰方向" /> 没有清晰方向</label>
+<label for="q46_4"><input id="q46_4" type="checkbox" name="q46" value="缺少主动性" /> 缺少主动性</label>
+<label for="q46_5"><input id="q46_5" type="checkbox" name="q46" value="时间安排过满" /> 时间安排过满</label>
+<label for="q46_6"><input id="q46_6" type="checkbox" name="q46" value="情绪压力" /> 情绪压力</label>
+<label for="q46_7"><input id="q46_7" type="checkbox" name="q46" value="申请目标过高" /> 申请目标过高</label>
+<label for="q46_8"><input id="q46_8" type="checkbox" name="q46" value="不知道如何取舍资源" /> 不知道如何取舍资源</label>
+<label for="q46_9"><input id="q46_9" type="checkbox" name="q46" value="其他：_____" /> 其他：_____</label>
+</div>
+</div>
+<div class="question" data-q="q47">
+<div class="qtitle"><span>47.</span> 家庭可以提供哪些资源支持？</div>
+<div class="options grid">
+<label for="q47_0"><input id="q47_0" type="checkbox" name="q47" value="时间支持" /> 时间支持</label>
+<label for="q47_1"><input id="q47_1" type="checkbox" name="q47" value="资金支持" /> 资金支持</label>
+<label for="q47_2"><input id="q47_2" type="checkbox" name="q47" value="导师资源" /> 导师资源</label>
+<label for="q47_3"><input id="q47_3" type="checkbox" name="q47" value="企业资源" /> 企业资源</label>
+<label for="q47_4"><input id="q47_4" type="checkbox" name="q47" value="科研资源" /> 科研资源</label>
+<label for="q47_5"><input id="q47_5" type="checkbox" name="q47" value="实习资源" /> 实习资源</label>
+<label for="q47_6"><input id="q47_6" type="checkbox" name="q47" value="公益资源" /> 公益资源</label>
+<label for="q47_7"><input id="q47_7" type="checkbox" name="q47" value="海外资源" /> 海外资源</label>
+<label for="q47_8"><input id="q47_8" type="checkbox" name="q47" value="家长陪伴" /> 家长陪伴</label>
+<label for="q47_9"><input id="q47_9" type="checkbox" name="q47" value="目前资源有限，需要顾问团队协助" /> 目前资源有限，需要顾问团队协助</label>
+</div>
+</div>
+<div class="question" data-q="q48">
+<div class="qtitle"><span>48.</span> 家长希望顾问团队的服务方式更偏向哪一种？</div>
+<div class="options">
+<label for="q48_0"><input id="q48_0" type="radio" name="q48" value="强规划型：顾问明确制定路线，家庭执行" /> 强规划型：顾问明确制定路线，家庭执行</label>
+<label for="q48_1"><input id="q48_1" type="radio" name="q48" value="陪伴型：阶段性沟通、动态调整" /> 陪伴型：阶段性沟通、动态调整</label>
+<label for="q48_2"><input id="q48_2" type="radio" name="q48" value="资源型：重点提供导师、项目、竞赛、机会" /> 资源型：重点提供导师、项目、竞赛、机会</label>
+<label for="q48_3"><input id="q48_3" type="radio" name="q48" value="督导型：帮助学生提高执行力" /> 督导型：帮助学生提高执行力</label>
+<label for="q48_4"><input id="q48_4" type="radio" name="q48" value="综合型：规划 + 资源 + 督导 + 反馈" /> 综合型：规划 + 资源 + 督导 + 反馈</label>
+</div>
+</div>
+</section>
+<section class="card"><h2>第十一部分：证据材料上传</h2>
+<div class="question" data-q="q49">
+<div class="qtitle"><span>49.</span> 请上传 George 当前已有材料</div>
+<div class="hint">静态网页无法真正把文件上传到服务器。此处只会记录文件名称；成绩单、标化成绩、竞赛证书、活动列表、项目报告、科研论文、作品集、简历、推荐信草稿等，请另行通过企业微信/邮箱发送给 IVYSTAR。</div>
+<input type="file" name="q49" multiple />
+<div class="hint warning">注意：GitHub Pages 静态网页不会自动保存文件，导出的 JSON/CSV 只记录文件名。</div>
+</div>
+<div class="question" data-q="q50">
+<div class="qtitle"><span>50.</span> 请列出 George 目前最重要的5项经历</div>
+<div class="hint">格式建议：1. 经历名称；2. 时间；3. George 的角色；4. 产出成果；5. 这件事体现了什么能力。</div>
+<textarea name="q50" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+</section>
+<section class="card"><h2>第十二部分：自我认知开放题</h2>
+<div class="question" data-q="q51">
+<div class="qtitle"><span>51.</span> George 觉得自己最大的优势是什么？</div>
+<textarea name="q51" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+<div class="question" data-q="q52">
+<div class="qtitle"><span>52.</span> George 觉得自己目前最需要提升的地方是什么？</div>
+<textarea name="q52" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+<div class="question" data-q="q53">
+<div class="qtitle"><span>53.</span> 如果未来一年只能重点做好三件事，你认为应该是哪三件？</div>
+<textarea name="q53" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+<div class="question" data-q="q54">
+<div class="qtitle"><span>54.</span> George 最希望自己未来成为一个怎样的人？</div>
+<textarea name="q54" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+<div class="question" data-q="q55">
+<div class="qtitle"><span>55.</span> 家长希望 George 未来成为一个怎样的人？</div>
+<textarea name="q55" rows="5" placeholder="请在这里填写"></textarea>
+</div>
+</section>
+  </form>
+
+  <section class="card thanks">
+    <h2>感谢填写</h2>
+    <p>本问卷将作为 George 成长规划启动阶段的重要参考。IVYSTAR 顾问团队将在分析问卷、材料和家庭目标后，制定第一阶段规划建议。</p>
+    <div class="quote">
+      我们关注的不只是 George 现在已经拥有什么，更关注：他还可以成长成为什么样的人；他还缺哪些关键经历；哪些事情值得做，哪些事情不值得消耗时间；如何把兴趣、能力、项目和申请目标连接成一条清晰的发展路径。
+    </div>
+  </section>
+
+  <section class="card internal-lock">
+    <h2>顾问内部评分区</h2>
+    <p class="hint">此部分不要给家长作为正式结论。点击按钮输入内部密码后，可查看初步评分模型并生成内部诊断分。</p>
+    <button type="button" onclick="unlockInternal()">打开内部评分区</button>
+  </section>
+
+  <section class="card internal" id="internalPanel">
+    <h2>George 顶尖院校对标模型｜顾问内部使用</h2>
+    <table class="score-table">
+      <thead><tr><th>维度</th><th>满分</th><th>评估重点</th></tr></thead>
+      <tbody>
+        <tr><td>学术强度</td><td>10分</td><td>课程难度、成绩、学科优势</td></tr>
+        <tr><td>智识好奇心</td><td>10分</td><td>自学、阅读、提问能力</td></tr>
+        <tr><td>科研能力</td><td>10分</td><td>选题、文献、数据、报告</td></tr>
+        <tr><td>工程/实践能力</td><td>10分</td><td>作品、代码、产品、落地能力</td></tr>
+        <tr><td>跨学科思维</td><td>10分</td><td>能否连接科技、社会、商业、人文</td></tr>
+        <tr><td>领导力与影响力</td><td>10分</td><td>是否发起、组织、影响他人</td></tr>
+        <tr><td>表达能力</td><td>10分</td><td>写作、演讲、项目展示</td></tr>
+        <tr><td>个人主线清晰度</td><td>10分</td><td>是否有长期主题和申请故事</td></tr>
+        <tr><td>执行力</td><td>10分</td><td>时间管理、坚持、抗压</td></tr>
+        <tr><td>家庭支持系统</td><td>10分</td><td>资源、配合度、沟通效率</td></tr>
+      </tbody>
+    </table>
+    <button class="primary" type="button" onclick="calculateScores()">生成初步评分</button>
+    <div class="result-box" id="scoreResult">尚未生成。</div>
+    <h3>诊断结果解释</h3>
+    <table class="score-table">
+      <tbody>
+        <tr><td>85-100</td><td>已具备顶尖申请雏形，需要打磨高质量成果</td></tr>
+        <tr><td>70-84</td><td>潜力强，但需要补齐关键证据链</td></tr>
+        <tr><td>55-69</td><td>方向和能力都有基础，但项目体系不够完整</td></tr>
+        <tr><td>40-54</td><td>需要重新梳理主线，建立学术与项目基础</td></tr>
+        <tr><td>40以下</td><td>暂不适合直接对标顶尖院校，需要先做基础能力建设</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="actions">
+    <button class="primary" type="button" onclick="downloadJSON()">下载 JSON 答案</button>
+    <button type="button" onclick="downloadCSV()">下载 CSV 答案</button>
+    <button type="button" onclick="window.print()">打印 / 保存 PDF</button>
+    <button type="button" onclick="clearForm()">清空本机记录</button>
+  </div>
+</div>
+
+<script>
+const QUESTION_MAP = {"q1": "学生姓名", "q2": "当前年级", "q3": "当前学校及课程体系", "q4": "目前最想申请的大学类型", "q5": "目前最感兴趣的方向", "q6": "George 为什么想申请 MIT / Stanford / Caltech 或大藤院校？", "q7": "你认为这些学校最看重学生的哪些能力？", "q8": "目前 George 对自己目标院校的了解程度", "q9": "George 是否已经有清晰的申请主线？", "q10": "George 当前最强的学科是哪些？", "q11": "George 当前最需要补强的学科是哪些？", "q12": "George 是否有挑战高阶课程的经历？", "q13": "George 面对难题时的状态更接近哪一种？", "q14": "George 是否有长期阅读或自学的习惯？", "q15": "George 是否做过研究型项目？", "q16": "如果已经做过项目，请列出项目名称、主题和产出", "q17": "George 是否能独立提出一个值得研究的问题？", "q18": "George 是否具备基本文献阅读能力？", "q19": "George 是否具备数据意识？", "q20": "George 做项目时最容易缺的是哪一环？", "q21": "George 是否有真实作品或产品？", "q22": "如果有作品，请列出作品名称、功能和目前完成度", "q23": "George 是否有把想法落地的能力？", "q24": "George 是否具备编程基础？", "q25": "George 对“AI + 真实问题解决”的理解程度", "q26": "George 是否能把不同学科连接起来思考？", "q27": "George 目前最有可能形成的跨学科方向是？", "q28": "George 是否关注真实世界的问题？", "q29": "请写出 George 最近真正感兴趣的一个现实问题", "q30": "George 是否有发起或组织项目的经历？", "q31": "George 在团队中的角色通常是？", "q32": "George 是否有影响他人的证据？", "q33": "George 目前的领导力更像哪一种？", "q34": "George 是否能清楚表达自己的想法？", "q35": "George 当前最需要提升的表达能力是？", "q36": "George 是否有一个能让别人记住他的个人标签？", "q37": "请用三个词形容 George", "q38": "George 最让家长骄傲的一件事是什么？", "q39": "George 自己最有成就感的一件事是什么？", "q40": "George 目前每周可用于额外项目的时间大概是？", "q41": "George 是否能长期坚持一个项目？", "q42": "George 当前最大的时间消耗来自哪里？", "q43": "George 面对压力时通常如何反应？", "q44": "家庭对 George 的长期期待是？", "q45": "家长最希望顾问团队帮助 George 解决什么问题？", "q46": "家长目前最担心 George 哪方面？", "q47": "家庭可以提供哪些资源支持？", "q48": "家长希望顾问团队的服务方式更偏向哪一种？", "q49": "请上传 George 当前已有材料", "q50": "请列出 George 目前最重要的5项经历", "q51": "George 觉得自己最大的优势是什么？", "q52": "George 觉得自己目前最需要提升的地方是什么？", "q53": "如果未来一年只能重点做好三件事，你认为应该是哪三件？", "q54": "George 最希望自己未来成为一个怎样的人？", "q55": "家长希望 George 未来成为一个怎样的人？"};
+const STORAGE_KEY = 'george_full_diagnostic_v1';
+
+function getFormData() {
+  const form = document.getElementById('diagnosticForm');
+  const data = {};
+  for (const key of Object.keys(QUESTION_MAP)) {
+    const els = [...form.querySelectorAll(`[name="${key}"]`)];
+    if (!els.length) continue;
+    const type = els[0].type;
+    if (type === 'checkbox') data[key] = els.filter(e=>e.checked).map(e=>e.value);
+    else if (type === 'radio') data[key] = (els.find(e=>e.checked)||{value:''}).value;
+    else if (type === 'file') data[key] = els[0].files ? [...els[0].files].map(f=>f.name) : [];
+    else data[key] = els[0].value || '';
+  }
+  return data;
+}
+
+function setFormData(data) {
+  const form = document.getElementById('diagnosticForm');
+  for (const [key,val] of Object.entries(data||{})) {
+    const els = [...form.querySelectorAll(`[name="${key}"]`)];
+    if (!els.length) continue;
+    const type = els[0].type;
+    if (type === 'checkbox') els.forEach(e=>e.checked = Array.isArray(val) && val.includes(e.value));
+    else if (type === 'radio') els.forEach(e=>e.checked = e.value == val);
+    else if (type !== 'file') els[0].value = val;
+  }
+}
+
+function saveLocal() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(getFormData()));
+}
+
+document.addEventListener('input', saveLocal);
+document.addEventListener('change', saveLocal);
+window.addEventListener('load', () => {
+  try { setFormData(JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}')); } catch(e) {}
+});
+
+function fileName(prefix, ext) {
+  const d = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  return `${prefix}-${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}.${ext}`;
+}
+
+function downloadBlob(content, filename, type) {
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function downloadJSON() {
+  const payload = {
+    title: 'George 顶尖院校成长规划查漏补缺诊断表',
+    generatedAt: new Date().toISOString(),
+    questions: QUESTION_MAP,
+    answers: getFormData()
+  };
+  downloadBlob(JSON.stringify(payload, null, 2), fileName('George-Diagnostic', 'json'), 'application/json;charset=utf-8');
+}
+
+function csvEscape(v) {
+  if (Array.isArray(v)) v = v.join('；');
+  v = String(v ?? '');
+  return '"' + v.replaceAll('"','""') + '"';
+}
+
+function downloadCSV() {
+  const data = getFormData();
+  const rows = [['题号','问题','答案']];
+  for (const key of Object.keys(QUESTION_MAP)) rows.push([key.replace('q',''), QUESTION_MAP[key], data[key] || '']);
+  const csv = rows.map(r=>r.map(csvEscape).join(',')).join('
+');
+  downloadBlob('﻿' + csv, fileName('George-Diagnostic', 'csv'), 'text/csv;charset=utf-8');
+}
+
+function clearForm() {
+  if (!confirm('确定清空本机已填写内容吗？')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  document.getElementById('diagnosticForm').reset();
+}
+
+function unlockInternal() {
+  const code = prompt('请输入内部密码');
+  if (code && code.trim().toLowerCase() === 'ivystar') {
+    document.getElementById('internalPanel').style.display = 'block';
+    document.getElementById('internalPanel').scrollIntoView({behavior:'smooth'});
+  } else if (code !== null) {
+    alert('密码不正确');
+  }
+}
+
+function hasAny(v) { return Array.isArray(v) ? v.length > 0 : Boolean(v); }
+function includes(v, words) { if (!Array.isArray(v)) v=[v||'']; return v.some(x=>words.some(w=>String(x).includes(w))); }
+function scale(data, key) { return Number(data[key] || 0); }
+function mapRadio(data, key, scores) { const v=data[key]||''; for (const [needle,score] of scores) if (v.includes(needle)) return score; return 4; }
+function cap(x) { return Math.max(0, Math.min(10, Math.round(x))); }
+
+function calculateScores() {
+  const d = getFormData();
+  const scores = {};
+  scores['学术强度'] = cap((includes(d.q10,['数学','物理','计算机','化学','生物'])?3:1) + (includes(d.q12,['高阶','AP','IB','A-Level','大学','MIT','Coursera','竞赛'])?4:1) + (includes(d.q11,['数学深度','物理基础','计算机编程'])?2:3));
+  scores['智识好奇心'] = cap(mapRadio(d,'q13', [['越难越兴奋',5],['愿意尝试',4],['容易卡住',2],['挫败',1]]) + mapRadio(d,'q14', [['每周稳定',5],['不够稳定',3],['学校任务',2],['不太主动',1],['需要建立',1]]));
+  scores['科研能力'] = cap((Array.isArray(d.q15)?Math.min(5,d.q15.filter(x=>!x.includes('还没有')).length):0) + scale(d,'q17') + (includes(d.q18,['英文论文'])?2:includes(d.q18,['科普文章'])?1:0) + (includes(d.q19,['数据','Python','Excel','图表','结论'])?2:0));
+  scores['工程/实践能力'] = cap((Array.isArray(d.q21)?Math.min(5,d.q21.filter(x=>!x.includes('暂时没有')).length):0) + scale(d,'q23') + (Array.isArray(d.q24)?Math.min(3,d.q24.filter(x=>!x.includes('没有')).length):0));
+  scores['跨学科思维'] = cap(scale(d,'q26')*1.5 + (Array.isArray(d.q27)?Math.min(3,d.q27.filter(x=>!x.includes('目前还没有')).length):0) + (Array.isArray(d.q28)?Math.min(2,d.q28.filter(x=>!x.includes('关注较少')).length/2):0));
+  scores['领导力与影响力'] = cap((Array.isArray(d.q30)?Math.min(4,d.q30.filter(x=>!x.includes('暂时没有')).length):0) + (Array.isArray(d.q32)?Math.min(4,d.q32.filter(x=>!x.includes('暂时没有')).length):0) + mapRadio(d,'q33', [['主动发起',2],['技术核心',2],['组织协调',2],['安静影响',1],['推动',0],['没有',0]]));
+  scores['表达能力'] = cap(scale(d,'q34')*1.5 + (Array.isArray(d.q35)?Math.min(3,d.q35.length/2):0));
+  scores['个人主线清晰度'] = cap(mapRadio(d,'q9', [['非常清晰',7],['大概方向',5],['很多兴趣',3],['迷茫',1],['家长清楚',2]]) + mapRadio(d,'q36', [['非常清楚',3],['雏形',2],['没有',0],['家长觉得',1],['需要',0]]));
+  scores['执行力'] = cap(mapRadio(d,'q41', [['坚持能力很强',6],['阶段性反馈',4],['后期容易松',2],['依赖',1],['需要训练',1]]) + mapRadio(d,'q43', [['越大越能集中',3],['能调整',2],['焦虑',1],['逃避',0]]) + (includes(d.q40,['6-8','9-12','12小时'])?1:0));
+  scores['家庭支持系统'] = cap((Array.isArray(d.q47)?Math.min(6,d.q47.filter(x=>!x.includes('资源有限')).length):0) + (hasAny(d.q44)?2:0) + (hasAny(d.q45)?2:0));
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+  let level = total>=85?'已具备顶尖申请雏形，需要打磨高质量成果': total>=70?'潜力强，但需要补齐关键证据链': total>=55?'方向和能力都有基础，但项目体系不够完整': total>=40?'需要重新梳理主线，建立学术与项目基础':'暂不适合直接对标顶尖院校，需要先做基础能力建设';
+  let lines = Object.entries(scores).map(([k,v])=>`${k}：${v}/10`);
+  lines.push(`
+总分：${total}/100`);
+  lines.push(`诊断解释：${level}`);
+  lines.push('
+说明：此分数为网页根据问卷答案生成的初步参考，不等于最终申请判断。最终结论需结合成绩单、标化、项目证据、作品质量、面谈表现与家庭资源。');
+  document.getElementById('scoreResult').textContent = lines.join('
+');
+}
+</script>
+</body>
+</html>
